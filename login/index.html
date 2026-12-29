@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hesabçı sign-in</title>
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>Hesabçı</h1>
+<p>Returning you to the app…</p>
+<p><a id="back" href="../">Open Hesabçı</a></p>
+<script>
+// Hands Google's answer to the app on this phone. Nothing is kept or sent anywhere else.
+const given = new URLSearchParams(location.search);
+const kept = new URLSearchParams();
+for (const name of ["code", "state", "error"]) if (given.has(name)) kept.set(name, given.get(name));
+if ([...kept].length) {
+  const back = "app.cib.tracker://login?" + kept;
+  document.getElementById("back").href = back;
+  history.replaceState(null, "", location.pathname);
+  location.href = back;
+}
+</script>
+</main>
+</body>
+</html>
