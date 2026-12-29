@@ -8,3 +8,4 @@ h2{margin:28px 0 8px;font-size:18px;border-top:2px dashed var(--ink);padding-top
 a{color:var(--accent);font-weight:700}
 img{display:block;width:88px;height:88px;margin-bottom:16px}
 li{margin:8px 0}
+.button{display:block;padding:16px;background:var(--accent);color:var(--bg);text-align:center;text-decoration:none}
