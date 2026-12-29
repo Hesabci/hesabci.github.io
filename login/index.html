@@ -20,7 +20,8 @@ const given = new URLSearchParams(location.search);
 const kept = new URLSearchParams();
 for (const name of ["code", "state", "error"]) if (given.has(name)) kept.set(name, given.get(name));
 if ([...kept].length) {
-  const back = "app.cib.tracker://login?" + kept;
+  // "w." marks a sign-in begun in the web version.
+  const back = ((given.get("state") || "").startsWith("w.") ? "/app/?" : "app.cib.tracker://login?") + kept;
   document.getElementById("back").href = back;
   history.replaceState(null, "", location.pathname);
   location.href = back;
