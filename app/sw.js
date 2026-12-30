@@ -7,7 +7,8 @@ self.addEventListener("fetch", (e) => {
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   if (request.mode === "navigate") {
     // Saved under the plain address only, so a sign-in code in an address is never kept.
-    e.respondWith(fetch(request).catch(async () => (await caches.match(self.registration.scope)) ?? Response.error()));
+    // Asked afresh each time: a page kept by the browser would be an old version.
+    e.respondWith(fetch(request, { cache: "no-cache" }).catch(async () => (await caches.match(self.registration.scope)) ?? Response.error()));
     return;
   }
   // These names change with their content, so a kept one is never out of date.
